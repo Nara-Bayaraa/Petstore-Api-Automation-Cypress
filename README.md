@@ -1,129 +1,132 @@
----
-
-# 🐾 🐶 Petstore API – Cypress Automation Project
-
----
-
-##  🖥️ Project Description
-
-The **Petstore API Automation Project** is a Cypress-based testing suite designed to ensure the reliability and quality of the [Swagger Petstore API](https://petstore.swagger.io/).
-It demonstrates skills in **backend (API) testing** using Cypress and JavaScript, following modern best practices for structure, test data management, and reporting.
-
-All API tests are modular and use **fixtures** for clean, reusable data. The project leverages environment variables, parallel execution, and automated reporting to mirror real-world QA workflows.
-
----
-
-## ⚙️ Features
-
-* **Cypress API Testing:**
-  Automated validation of core Petstore API endpoints (CRUD for pets, store, users, etc.).
-* **Reusable Fixtures:**
-  Centralized test data management in JSON files.
-* **Environment Variable Support:**
-  Easily switch target API environments (dev, staging, prod) via `.env`.
-* **Parallel Test Execution:**
-  Run tests in parallel for fast feedback using `cypress-parallel`.
-* **Automated Reporting:**
-  Rich HTML and JSON test reports with Mochawesome.
-* **CI/CD Ready:**
-  Example GitHub Actions workflow for automated test runs.
 
 
----
-
-## 🕒 Automated CI Schedule
-
-```bash
- schedule:
-    - cron: '0 11 * * *'   #run every day at  5:00 AM Chicago time (CST)
-```
-
-- **Nightly runs:**  
-  This project’s test suite is **automatically triggered every day at 5:00 AM Chicago time (CST)** via a scheduled GitHub Actions workflow.
-
-- **Configuration:**  
-  The schedule is managed using this [cron expression](https://crontab.guru/#0_11_*_*_*):
-
-- **Purpose:**  
-Ensures API health and test coverage are validated every day without manual intervention.  
-All test results and reports are generated and can be accessed in the GitHub Actions workflow logs and artifacts.
-
----
+# 🐾 🐶 Petstore API Cypress Automation
 
 
-## 🛠️ Tech Stack
+REST API test automation for the [Swagger Petstore API](https://petstore.swagger.io/), built with Cypress and JavaScript. Covers full CRUD operations across pets, store orders, and user endpoints with parallel execution and automated CI runs.
 
-* **Cypress** (API testing)
-* **JavaScript** (CommonJS)
-* **Node.js**
-* **Mochawesome** (reporting)
-* **Dotenv** (environment variables)
-* **GitHub Actions** (CI/CD)
+Live API under test: https://petstore.swagger.io/v2
 
----
+## Why this project
 
-## 🔧 Installation
+I built this project to demonstrate clean, focused REST API automation using Cypress as the API client. While Cypress is best known for UI testing, it is a powerful API testing tool when used well. This suite shows how to structure modular API tests by feature domain, manage test data through fixtures, run tests in parallel for speed, and wire everything into a daily GitHub Actions pipeline that mirrors how production QA teams operate.
 
-1. **Clone the repository:**
+## Tech stack
 
-   ```bash
-   git clone https://github.com/Nara-Bayaraa/Petstore-Api-Automation-Cypress.git
-   cd Petstore-Api
-   ```
+| Tool | Purpose |
+| --- | --- |
+| Cypress | API request and assertion framework |
+| JavaScript | Programming language (CommonJS) |
+| Node.js | JavaScript runtime |
+| cypress-parallel | Parallel test execution |
+| Mochawesome | HTML test reporting |
+| mochawesome-merge | Merge parallel report output |
+| dotenv | Environment variable management |
+| GitHub Actions | CI/CD pipeline |
 
-2. **Install dependencies:**
+## Skills demonstrated
 
-   ```bash
-   npm install
-   ```
+- REST API automation with Cypress
+- Full CRUD coverage across pets, store, and user domains
+- Modular test organization by feature area
+- Reusable test data with fixtures
+- Environment variable support for multiple environments
+- Parallel test execution for fast CI feedback
+- Multi job CI workflow with artifact uploads
+- Scheduled nightly runs with cron expressions
+- HTML report generation and merging
 
----
+## Test coverage
 
-## 🚀 How to Run
+API test specs organized by domain.
 
-* **Open Cypress Test Runner (GUI):**
+**Pet endpoints.** Add new pet, find by ID, update existing pet, find by status, delete pet, upload image.
 
-  ```bash
-  npm run cy:open
-  ```
-* **Run all tests in headless mode (terminal):**
+**Store endpoints.** Place order, find order by ID, delete order, get inventory by status.
 
-  ```bash
-  npm run cy:run
-  ```
-* **Run all tests in parallel (fastest):**
+**User endpoints.** Create user, login, logout, get user by username, update user, delete user.
 
-  ```bash
-  npm run cy:parallel
-  ```
+Every test validates HTTP status codes and response body fields against expected values. Negative scenarios cover invalid IDs, missing required fields, and unauthorized requests.
 
----
-
-## 📂 Project Structure
+## Project structure
 
 ```
 Petstore-Api/
 ├── cypress/
-│   ├── e2e/                             # All API test specs organized by feature
-│   │   ├── pets/                        # Pet API test specs (CRUD, etc.)
-│   │   ├── store/                       # Store API test specs (orders, inventory)
-│   │   ├── users/                       # User API test specs (register, login, etc.)
-│   ├── fixtures/                        # Test data files (JSON payloads)
-│   └── support/                         # Cypress custom commands and helpers
-│       ├── commands.js                  # Custom Cypress commands
-│       └── e2e.js                       # Common Cypress utilities/config
-├── node_modules/                        # Project dependencies (auto-generated)
-├── .env                                 # Environment variables (e.g., base API URL)
-├── .gitignore                           # Git ignored files
-├── cypress.config.js                    # Cypress configuration (uses env vars)
-├── package.json                         # NPM scripts and dependencies
-├── package-lock.json                    # NPM lock file
-└── README.md                            # Project documentation
-
+│   ├── e2e/
+│   │   ├── pets/
+│   │   ├── store/
+│   │   └── users/
+│   ├── fixtures/
+│   └── support/
+│       ├── commands.js
+│       └── e2e.js
+├── .env
+├── cypress.config.js
+├── package.json
+└── README.md
 ```
----
 
-## ✅ Key NPM Scripts
+## How to run
+
+**Prerequisites:** Node.js 18 or higher, npm 9 or higher.
+
+Clone the repo:
+
+```bash
+git clone https://github.com/Nara-Bayaraa/Petstore-Api-Automation-Cypress.git
+cd Petstore-Api
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Open Cypress GUI:
+
+```bash
+npm run cy:open
+```
+
+Run all tests headless:
+
+```bash
+npm run cy:run
+```
+
+Run all tests in parallel:
+
+```bash
+npm run cy:parallel
+```
+
+Run a specific feature area:
+
+```bash
+npx cypress run --spec "cypress/e2e/pets/**/*.cy.js"
+npx cypress run --spec "cypress/e2e/store/**/*.cy.js"
+npx cypress run --spec "cypress/e2e/users/**/*.cy.js"
+```
+
+## Reports
+
+Merge and generate HTML report after a parallel run:
+
+```bash
+npm run merge:reports
+npm run generate:report
+npx serve cypress/reports/html
+```
+
+| Report | Path |
+| --- | --- |
+| HTML report | `cypress/reports/html/report.html` |
+| Merged JSON | `cypress/reports/mochawesome.json` |
+| Raw JSON results | `cypress/reports/mochawesome/` |
+
+## Key npm scripts
 
 ```json
 "scripts": {
@@ -138,41 +141,25 @@ Petstore-Api/
 }
 ```
 
----
+## Automated CI schedule
 
-## 📊 Reporting
+The test suite runs automatically every day at 5:00 AM CST via a scheduled GitHub Actions workflow. Nightly runs catch API regressions early without manual intervention. Reports are uploaded as workflow artifacts and accessible from the GitHub Actions logs.
 
-* **Merge test reports:**
+```yaml
+schedule:
+  - cron: '0 11 * * *'   # 5:00 AM Chicago time
+```
 
-  ```bash
-  npm run merge:reports
-  ```
-* **Generate HTML report:**
+## Continuous integration
 
-  ```bash
-  npm run generate:report
-  ```
-* **Serve HTML report locally:**
-
-  ```bash
-  npx serve cypress/reports/html
-  ```
-
----
-
-## 🤖 Continuous Integration
-
-**GitHub Actions** example for CI (parallel run)
-
-<details>
-<summary>Click to expand sample workflow</summary>
+The CI pipeline runs three parallel jobs, one per domain (pets, store, users). Each job runs independently, fails independently, and uploads its own report artifact, making it easy to identify which API surface broke.
 
 ```yaml
 name: Parallel API Test Build
 
 on:
   schedule:
-    - cron: '0 11 * * *'   #run every day at  5:00 AM Chicago time (CST)
+    - cron: '0 11 * * *'   # 5:00 AM Chicago time
   workflow_dispatch:
   pull_request:
     types: [opened, reopened, edited, synchronize]
@@ -183,16 +170,10 @@ jobs:
   Pets-Test:
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
-      - name: Clean reports folder
-        run: rm -rf reports
-      - name: Recreate reports folder
-        run: mkdir -p reports/mochawesome
+      - uses: actions/checkout@v4.2.0
+      - uses: cypress-io/github-action@v6.6.1
+      - run: npm ci
+      - run: mkdir -p reports/mochawesome
       - name: Run Pet Tests
         run: npx cypress run --spec "cypress/e2e/pets/**/*.cy.js"
       - name: Upload Pets Report
@@ -204,16 +185,10 @@ jobs:
   Store-Test:
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
-      - name: Clean reports folder
-        run: rm -rf reports
-      - name: Recreate reports folder
-        run: mkdir -p reports/mochawesome
+      - uses: actions/checkout@v4.2.0
+      - uses: cypress-io/github-action@v6.6.1
+      - run: npm ci
+      - run: mkdir -p reports/mochawesome
       - name: Run Store Tests
         run: npx cypress run --spec "cypress/e2e/store/**/*.cy.js"
       - name: Upload Store Report
@@ -225,13 +200,9 @@ jobs:
   Users-Test:
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
-      
+      - uses: actions/checkout@v4.2.0
+      - uses: cypress-io/github-action@v6.6.1
+      - run: npm ci
       - name: Run Users Tests
         run: npx cypress run --spec "cypress/e2e/users/**/*.cy.js"
       - name: Upload Users Report
@@ -239,25 +210,39 @@ jobs:
         with:
           name: users-report
           path: reports/
-
 ```
 
-</details>
+## Test data management
+
+Test payloads such as new pet objects, order data, and user registration bodies live in `cypress/fixtures/` as JSON files. This keeps test specs focused on assertions and makes it easy to update test data without touching test logic.
+
+Environment specific values such as the base API URL are managed through a `.env` file, allowing the same suite to target different environments without code changes.
+
+## Related project
+
+For an example of API testing with JSON schema validation using AJV, see my [Parabank Cypress JavaScript](https://github.com/Nara-Bayaraa/parabank-cypress-javascript) project, which validates response shapes against schemas on every API call.
+
+## Roadmap
+
+- Add JSON schema validation with AJV for response contract testing
+- Expand negative scenario coverage including malformed payloads and edge cases
+- Add API performance tests for response time SLAs
+- Integrate with Postman collections for cross tool validation
+
+## Author
+
+Nara Bayaraa, QA Automation Engineer based in Chicago, IL
+
+- GitHub: https://github.com/Nara-Bayaraa
+- LinkedIn: https://linkedin.com/in/Nara-Bayaraa
+- Email: narab.qa@gmail.com
+
+## License
+
+This project is licensed under the MIT License.
 
 ---
 
-## 📄 License
-
-MIT License
+**Happy Testing! 🚀**
 
 ---
-
-## 📝 Future Enhancements
-
-* Implement API response schema validation
-* Add negative and stress test scenarios
-
----
-
-## Happy testing! 🚀
-
