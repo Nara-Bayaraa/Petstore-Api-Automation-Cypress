@@ -61,7 +61,10 @@ jobs:
         uses: cypress-io/github-action@v6.6.1
       - name: Install dependencies
         run: npm ci
-
+      - name: Clean reports folder
+        run: rm -rf reports
+      - name: Recreate reports folder
+        run: mkdir -p reports/mochawesome
       - name: Run Users Tests
         run: npx cypress run --spec "cypress/e2e/users/**/*.cy.js"
       - name: Upload Users Report
