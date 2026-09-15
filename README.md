@@ -232,7 +232,7 @@ Nara Bayaraa, QA Automation Engineer based in Chicago, IL
 
 - GitHub: https://github.com/Nara-Bayaraa
 - LinkedIn: https://linkedin.com/in/Nara-Bayaraa
-- Email: nara.byra@gmail.com
+- Email: narabyra@gmail.com
 
 ## License
 
