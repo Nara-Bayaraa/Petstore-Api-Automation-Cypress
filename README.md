@@ -19,6 +19,8 @@ I built this project to demonstrate clean, focused REST API automation using Cyp
 | Mochawesome       | HTML test reporting                 |
 | mochawesome-merge | Merge parallel report output        |
 | dotenv            | Environment variable management     |
+| ESLint            | Static analysis (flat config)       |
+| Prettier          | Code formatting                     |
 | GitHub Actions    | CI/CD pipeline                      |
 
 ## Skills demonstrated
@@ -35,20 +37,23 @@ I built this project to demonstrate clean, focused REST API automation using Cyp
 
 ## Test coverage
 
-API test specs organized by domain.
+19 tests across 11 spec files, organized by domain.
 
-**Pet endpoints.** Add new pet, find by ID, update existing pet, find by status, delete pet, upload image.
+**Pet endpoints.** Add new pet, upload pet image, update pet via form data, update existing pet by ID, find by ID, find by status, find by tags, delete pet.
 
 **Store endpoints.** Place order, find order by ID, delete order, get inventory by status.
 
-**User endpoints.** Create user, login, logout, get user by username, update user, delete user.
+**User endpoints.** Create user, create multiple users, login, logout, get user by username, update user, delete user.
 
-Every test validates HTTP status codes and response body fields against expected values. Negative scenarios cover invalid IDs, missing required fields, and unauthorized requests.
+Every test validates HTTP status codes and response body fields against expected values. Coverage is currently happy path only; negative scenarios are on the roadmap below.
 
 ## Project structure
 
 ```
-Petstore-Api/
+Petstore-Api-Automation-Cypress/
+├── .github/
+│   └── workflows/
+│       └── parallel-test-build.yml
 ├── cypress/
 │   ├── e2e/
 │   │   ├── pets/
@@ -58,8 +63,11 @@ Petstore-Api/
 │   └── support/
 │       ├── commands.js
 │       └── e2e.js
+├── reports/
 ├── .env
+├── .prettierrc
 ├── cypress.config.js
+├── eslint.config.js
 ├── package.json
 └── README.md
 ```
@@ -72,7 +80,7 @@ Clone the repo:
 
 ```bash
 git clone https://github.com/Nara-Bayaraa/Petstore-Api-Automation-Cypress.git
-cd Petstore-Api
+cd Petstore-Api-Automation-Cypress
 ```
 
 Install dependencies:
@@ -114,14 +122,14 @@ Merge and generate HTML report after a parallel run:
 ```bash
 npm run merge:reports
 npm run generate:report
-npx serve cypress/reports/html
+npx serve reports/html
 ```
 
-| Report           | Path                               |
-| ---------------- | ---------------------------------- |
-| HTML report      | `cypress/reports/html/report.html` |
-| Merged JSON      | `cypress/reports/mochawesome.json` |
-| Raw JSON results | `cypress/reports/mochawesome/`     |
+| Report           | Path                       |
+| ---------------- | -------------------------- |
+| HTML report      | `reports/html/report.html` |
+| Merged JSON      | `reports/mochawesome.json` |
+| Raw JSON results | `reports/mochawesome/`     |
 
 ## Key npm scripts
 
@@ -129,83 +137,64 @@ npx serve cypress/reports/html
 "scripts": {
   "cy:open": "cypress open",
   "cy:run": "cypress run --browser chrome",
-  "cy:parallel": "cypress-parallel -s cy:run -t 5 -d 'cypress/e2e/**/*.cy.js'",
-  "clean:reports": "rm -rf cypress/reports",
+  "cy:parallel": "cypress-parallel -s cy:run -t 4 -d 'cypress/e2e/**/*.cy.js' -e '**/*.DS_Store'",
+  "clean:reports": "rm -rf reports",
   "pretest": "npm run clean:reports",
-  "merge:reports": "mochawesome-merge cypress/reports/mochawesome/*.json > cypress/reports/mochawesome.json",
-  "generate:report": "marge cypress/reports/mochawesome/*.json -f report -o cypress/reports/html",
-  "test:report": "npm run cy:run || true && npm run merge:reports && npm run generate:report"
+  "merge:reports": "mochawesome-merge reports/mochawesome/*.json > reports/mochawesome.json",
+  "generate:report": "marge reports/mochawesome.json -f report -o reports/html",
+  "test:report": "npm run cy:run || true && npm run merge:reports && npm run generate:report",
+  "lint": "eslint .",
+  "format": "prettier --write ."
 }
+```
+
+## Code quality
+
+ESLint (flat config) with `eslint-plugin-cypress` catches Cypress-specific mistakes a generic linter misses, and Prettier keeps formatting consistent.
+
+```bash
+npm run lint
+npm run format
 ```
 
 ## Automated CI schedule
 
-The test suite runs automatically every day at 5:00 AM CST via a scheduled GitHub Actions workflow. Nightly runs catch API regressions early without manual intervention. Reports are uploaded as workflow artifacts and accessible from the GitHub Actions logs.
+The test suite runs automatically every morning via a scheduled GitHub Actions workflow, catching API regressions without manual intervention. Reports are uploaded as workflow artifacts and accessible from the Actions logs.
 
 ```yaml
 schedule:
-  - cron: "0 11 * * *" # 5:00 AM Chicago time
+  - cron: "0 13 * * *" # 7:00 AM Chicago (CST)
 ```
+
+GitHub cron is always UTC and does not follow daylight saving, so this fires at 7:00 AM Chicago in winter and 8:00 AM between March and November.
 
 ## Continuous integration
 
 The CI pipeline runs three parallel jobs, one per domain (pets, store, users). Each job runs independently, fails independently, and uploads its own report artifact, making it easy to identify which API surface broke.
 
+One representative job is shown below. The Store and Users jobs are identical apart from the spec glob and artifact name — see [`.github/workflows/parallel-test-build.yml`](.github/workflows/parallel-test-build.yml) for the full workflow.
+
 ```yaml
-name: Parallel API Test Build
-
-on:
-  schedule:
-    - cron: "0 11 * * *" # 5:00 AM Chicago time
-  workflow_dispatch:
-  pull_request:
-    types: [opened, reopened, edited, synchronize]
-  push:
-    branches: [main]
-
 jobs:
   Pets-Test:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4.2.0
-      - uses: cypress-io/github-action@v6.6.1
-      - run: npm ci
-      - run: mkdir -p reports/mochawesome
+      - name: Checkout code
+        uses: actions/checkout@v4.2.0
+      - name: Cypress run
+        uses: cypress-io/github-action@v6.6.1
+      - name: Install dependencies
+        run: npm ci
+      - name: Clean reports folder
+        run: rm -rf reports
+      - name: Recreate reports folder
+        run: mkdir -p reports/mochawesome
       - name: Run Pet Tests
         run: npx cypress run --spec "cypress/e2e/pets/**/*.cy.js"
       - name: Upload Pets Report
         uses: actions/upload-artifact@v4
         with:
           name: pets-report
-          path: reports/
-
-  Store-Test:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4.2.0
-      - uses: cypress-io/github-action@v6.6.1
-      - run: npm ci
-      - run: mkdir -p reports/mochawesome
-      - name: Run Store Tests
-        run: npx cypress run --spec "cypress/e2e/store/**/*.cy.js"
-      - name: Upload Store Report
-        uses: actions/upload-artifact@v4
-        with:
-          name: store-report
-          path: reports/
-
-  Users-Test:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4.2.0
-      - uses: cypress-io/github-action@v6.6.1
-      - run: npm ci
-      - name: Run Users Tests
-        run: npx cypress run --spec "cypress/e2e/users/**/*.cy.js"
-      - name: Upload Users Report
-        uses: actions/upload-artifact@v4
-        with:
-          name: users-report
           path: reports/
 ```
 
@@ -222,7 +211,7 @@ For an example of API testing with JSON schema validation using AJV, see my [Par
 ## Roadmap
 
 - Add JSON schema validation with AJV for response contract testing
-- Expand negative scenario coverage including malformed payloads and edge cases
+- Add negative scenario coverage including invalid IDs, malformed payloads, and unauthorized requests
 - Add API performance tests for response time SLAs
 - Integrate with Postman collections for cross tool validation
 
@@ -236,7 +225,7 @@ Nara Bayaraa, QA Automation Engineer based in Chicago, IL
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 
