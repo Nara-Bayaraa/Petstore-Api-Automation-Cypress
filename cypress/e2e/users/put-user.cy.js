@@ -15,7 +15,7 @@ describe("User API - Update User", () => {
       userStatus: 1,
     };
 
- cy.createUser("user.json", "createUser").then((createUser) => {
+    cy.createUser("user.json", "createUser").then((createUser) => {
       cy.api({
         method: "PUT",
         url: `/user/${createUser.username}`,
@@ -23,7 +23,7 @@ describe("User API - Update User", () => {
         headers: { "Content-Type": "application/json" },
       }).then((response) => {
         expect(response.status).to.eq(200);
-         cy.log(JSON.stringify(response.body));
+        cy.log(JSON.stringify(response.body));
       });
     });
   });

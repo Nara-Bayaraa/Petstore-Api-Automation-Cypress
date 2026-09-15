@@ -4,7 +4,7 @@ describe("User API - Create User", () => {
     cy.loginUser();
   });
 
-  it("[USER-001] should create a user", ()=> {
+  it("[USER-001] should create a user", () => {
     cy.fixture("user.json").then((userPayload) => {
       createUser = userPayload.createUser;
       cy.api({
@@ -22,7 +22,7 @@ describe("User API - Create User", () => {
     });
   });
 
-  it("[USER-002] should create multiple users", function (){
+  it("[USER-002] should create multiple users", function () {
     cy.fixture("users-list.json").then((usersListPayload) => {
       cy.api({
         method: "POST",

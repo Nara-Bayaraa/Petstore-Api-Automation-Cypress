@@ -1,13 +1,13 @@
-describe("User API - Get User Details, Login and Logout ", ()=> {
+describe("User API - Get User Details, Login and Logout ", () => {
   let userCredential;
 
-  beforeEach(()=> {
+  beforeEach(() => {
     cy.fixture("user.json").then((data) => {
       userCredential = data.userCredential;
     });
   });
 
-  it("[USER-001] should create and get user by username", ()=> {
+  it("[USER-001] should create and get user by username", () => {
     cy.createUser("user.json", "createUser").then((createUser) => {
       cy.api({
         method: "GET",
@@ -20,7 +20,7 @@ describe("User API - Get User Details, Login and Logout ", ()=> {
     });
   });
 
-  it("[USER-002] should login user into the system", ()=> {
+  it("[USER-002] should login user into the system", () => {
     cy.api({
       method: "GET",
       url: `/user/login?username=${userCredential.username}&password=${userCredential.password}`,

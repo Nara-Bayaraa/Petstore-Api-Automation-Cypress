@@ -1,7 +1,4 @@
-
-
 # 🐾 🐶 Petstore API Cypress Automation
-
 
 REST API test automation for the [Swagger Petstore API](https://petstore.swagger.io/), built with Cypress and JavaScript. Covers full CRUD operations across pets, store orders, and user endpoints with parallel execution and automated CI runs.
 
@@ -13,16 +10,16 @@ I built this project to demonstrate clean, focused REST API automation using Cyp
 
 ## Tech stack
 
-| Tool | Purpose |
-| --- | --- |
-| Cypress | API request and assertion framework |
-| JavaScript | Programming language (CommonJS) |
-| Node.js | JavaScript runtime |
-| cypress-parallel | Parallel test execution |
-| Mochawesome | HTML test reporting |
-| mochawesome-merge | Merge parallel report output |
-| dotenv | Environment variable management |
-| GitHub Actions | CI/CD pipeline |
+| Tool              | Purpose                             |
+| ----------------- | ----------------------------------- |
+| Cypress           | API request and assertion framework |
+| JavaScript        | Programming language (CommonJS)     |
+| Node.js           | JavaScript runtime                  |
+| cypress-parallel  | Parallel test execution             |
+| Mochawesome       | HTML test reporting                 |
+| mochawesome-merge | Merge parallel report output        |
+| dotenv            | Environment variable management     |
+| GitHub Actions    | CI/CD pipeline                      |
 
 ## Skills demonstrated
 
@@ -120,11 +117,11 @@ npm run generate:report
 npx serve cypress/reports/html
 ```
 
-| Report | Path |
-| --- | --- |
-| HTML report | `cypress/reports/html/report.html` |
-| Merged JSON | `cypress/reports/mochawesome.json` |
-| Raw JSON results | `cypress/reports/mochawesome/` |
+| Report           | Path                               |
+| ---------------- | ---------------------------------- |
+| HTML report      | `cypress/reports/html/report.html` |
+| Merged JSON      | `cypress/reports/mochawesome.json` |
+| Raw JSON results | `cypress/reports/mochawesome/`     |
 
 ## Key npm scripts
 
@@ -147,7 +144,7 @@ The test suite runs automatically every day at 5:00 AM CST via a scheduled GitHu
 
 ```yaml
 schedule:
-  - cron: '0 11 * * *'   # 5:00 AM Chicago time
+  - cron: "0 11 * * *" # 5:00 AM Chicago time
 ```
 
 ## Continuous integration
@@ -159,7 +156,7 @@ name: Parallel API Test Build
 
 on:
   schedule:
-    - cron: '0 11 * * *'   # 5:00 AM Chicago time
+    - cron: "0 11 * * *" # 5:00 AM Chicago time
   workflow_dispatch:
   pull_request:
     types: [opened, reopened, edited, synchronize]
@@ -235,7 +232,7 @@ Nara Bayaraa, QA Automation Engineer based in Chicago, IL
 
 - GitHub: https://github.com/Nara-Bayaraa
 - LinkedIn: https://linkedin.com/in/Nara-Bayaraa
-- Email: narab.qa@gmail.com
+- Email: nara.byra@gmail.com
 
 ## License
 

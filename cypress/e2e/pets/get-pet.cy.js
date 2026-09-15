@@ -31,7 +31,6 @@ describe("Pet API - Get Pet", () => {
   });
 
   it("[PET-003] should retrive a pet By Tags", () => {
-    const petTags = "";
     cy.api({
       method: "GET",
       url: "/pet/findByTags?tags=white and black",

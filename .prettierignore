@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+reports/
+cypress/reports/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/parallel-weights.json
+cypress/fixtures/images/
+runner-results/

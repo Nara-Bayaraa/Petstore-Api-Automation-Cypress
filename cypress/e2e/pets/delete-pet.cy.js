@@ -1,5 +1,4 @@
 describe("Pet API - Delete Pet", () => {
-
   it("[PET-001] should delete a pet by ID", () => {
     cy.createResource("pet.json", "pet", `/pet`).then((id) => {
       cy.api({
@@ -16,6 +15,3 @@ describe("Pet API - Delete Pet", () => {
     });
   });
 });
-
-
-

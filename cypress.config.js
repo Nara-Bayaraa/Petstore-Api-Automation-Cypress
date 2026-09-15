@@ -1,11 +1,10 @@
 const { defineConfig } = require("cypress");
-require('dotenv').config();
+require("dotenv").config();
 
 module.exports = defineConfig({
   e2e: {
-   baseUrl: "https://petstore.swagger.io/v2",
-    setupNodeEvents(on, config) {},
-   },
+    baseUrl: "https://petstore.swagger.io/v2",
+  },
 
   reporter: "mochawesome",
   reporterOptions: {

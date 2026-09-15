@@ -1,12 +1,11 @@
 describe("Store API - Get Store Inventory", () => {
-  
   it("[STORE-001] should return pet inventories by status", () => {
     cy.api({
       method: "GET",
       url: "/store/inventory",
     }).then((response) => {
       expect(response.status).to.eq(200);
-       cy.log(JSON.stringify(response.body));
+      cy.log(JSON.stringify(response.body));
     });
   });
 

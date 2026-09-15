@@ -14,8 +14,6 @@
 // ***********************************************************
 
 // Import commands.js using ES2015 syntax:
-import './commands'
-import 'cypress-wait-until';
-import 'cypress-plugin-api';
-
-
+import "./commands";
+import "cypress-wait-until";
+import "cypress-plugin-api";

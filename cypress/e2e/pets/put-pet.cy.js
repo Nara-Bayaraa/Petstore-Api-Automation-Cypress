@@ -1,8 +1,7 @@
 describe("Pet API - Update Pet", () => {
-  
   it("[PET-001] should update an existing pet by Id", () => {
     const updatedPet = {
-      id: 1001, 
+      id: 1001,
       name: "Max",
       status: "sold",
       category: { id: 1, name: "Dogs" },
