@@ -9,22 +9,22 @@ on:
   push:
     branches: [main]
 
+# In each job the Cypress action installs dependencies with a cache and runs only that job's spec folder.
+# Without spec, the action ran the whole suite before the job's own run step.
 jobs:
   Pets-Test:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
       - name: Clean reports folder
         run: rm -rf reports
       - name: Recreate reports folder
         run: mkdir -p reports/mochawesome
       - name: Run Pet Tests
-        run: npx cypress run --spec "cypress/e2e/pets/**/*.cy.js"
+        uses: cypress-io/github-action@v6.6.1
+        with:
+          spec: cypress/e2e/pets/**/*.cy.js
       - name: Upload Pets Report
         uses: actions/upload-artifact@v4
         with:
@@ -36,16 +36,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
       - name: Clean reports folder
         run: rm -rf reports
       - name: Recreate reports folder
         run: mkdir -p reports/mochawesome
       - name: Run Store Tests
-        run: npx cypress run --spec "cypress/e2e/store/**/*.cy.js"
+        uses: cypress-io/github-action@v6.6.1
+        with:
+          spec: cypress/e2e/store/**/*.cy.js
       - name: Upload Store Report
         uses: actions/upload-artifact@v4
         with:
@@ -57,16 +55,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
       - name: Clean reports folder
         run: rm -rf reports
       - name: Recreate reports folder
         run: mkdir -p reports/mochawesome
       - name: Run Users Tests
-        run: npx cypress run --spec "cypress/e2e/users/**/*.cy.js"
+        uses: cypress-io/github-action@v6.6.1
+        with:
+          spec: cypress/e2e/users/**/*.cy.js
       - name: Upload Users Report
         uses: actions/upload-artifact@v4
         with:
