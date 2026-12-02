@@ -10,15 +10,17 @@ describe("Store API - Get Store Inventory", () => {
   });
 
   it("[STORE-002] retrieve purchase order by ID", () => {
-    const orderId = 101;
-    cy.api({
-      method: "GET",
-      url: `store/order/${orderId}`,
-    }).then((response) => {
-      expect(response.status).to.eq(200);
-      expect(response.body).to.have.property("id", 101);
-      expect(response.body).to.have.property("petId");
-      cy.log(JSON.stringify(response.body));
+    cy.createResource("order.json", "createOrder", "/store/order").then((orderId) => {
+      // orderId holds the id of the order this test just created
+      cy.api({
+        method: "GET",
+        url: `/store/order/${orderId}`,
+      }).then((response) => {
+        expect(response.status).to.eq(200);
+        expect(response.body).to.have.property("id", orderId);
+        expect(response.body).to.have.property("petId");
+        cy.log(JSON.stringify(response.body));
+      });
     });
   });
 });
