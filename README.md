@@ -32,7 +32,7 @@ I built this project to demonstrate clean, focused REST API automation using Cyp
 - Environment variable support for multiple environments
 - Parallel test execution for fast CI feedback
 - Multi job CI workflow with artifact uploads
-- Scheduled nightly runs with cron expressions
+- Scheduled daily runs with cron expressions
 - HTML report generation and merging
 
 ## Test coverage
@@ -45,7 +45,7 @@ I built this project to demonstrate clean, focused REST API automation using Cyp
 
 **User endpoints.** Create user, create multiple users, login, logout, get user by username, update user, delete user.
 
-Every test validates HTTP status codes and response body fields against expected values. Coverage is currently happy path only; negative scenarios are on the roadmap below.
+Most tests validate HTTP status codes and response body fields against expected values. Six tests currently check the status code only, listed under Known issues below. Coverage is happy path only, and negative scenarios are on the roadmap.
 
 ## Project structure
 
@@ -117,6 +117,12 @@ npx cypress run --spec "cypress/e2e/users/**/*.cy.js"
 
 ## Reports
 
+Run the suite and build the HTML report in one step. Old reports are cleaned first by the `pretest:report` hook, so the report only holds the latest run:
+
+```bash
+npm run test:report
+```
+
 Merge and generate HTML report after a parallel run:
 
 ```bash
@@ -136,10 +142,10 @@ npx serve reports/html
 ```json
 "scripts": {
   "cy:open": "cypress open",
-  "cy:run": "cypress run --browser chrome",
+  "cy:run": "cypress run",
   "cy:parallel": "cypress-parallel -s cy:run -t 4 -d 'cypress/e2e/**/*.cy.js' -e '**/*.DS_Store'",
   "clean:reports": "rm -rf reports",
-  "pretest": "npm run clean:reports",
+  "pretest:report": "npm run clean:reports",
   "merge:reports": "mochawesome-merge reports/mochawesome/*.json > reports/mochawesome.json",
   "generate:report": "marge reports/mochawesome.json -f report -o reports/html",
   "test:report": "npm run cy:run || true && npm run merge:reports && npm run generate:report",
@@ -172,7 +178,9 @@ GitHub cron is always UTC and does not follow daylight saving, so this fires at 
 
 The CI pipeline runs three parallel jobs, one per domain (pets, store, users). Each job runs independently, fails independently, and uploads its own report artifact, making it easy to identify which API surface broke.
 
-One representative job is shown below. The Store and Users jobs are identical apart from the spec glob and artifact name — see [`.github/workflows/parallel-test-build.yml`](.github/workflows/parallel-test-build.yml) for the full workflow.
+In each job the official `cypress-io/github-action` installs dependencies with a cache and runs only that job's spec folder through its `spec` input, so every test runs once per pipeline.
+
+One representative job is shown below. The Store and Users jobs are identical apart from the spec glob and artifact name. See [`.github/workflows/parallel-test-build.yml`](.github/workflows/parallel-test-build.yml) for the full workflow.
 
 ```yaml
 jobs:
@@ -181,16 +189,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.2.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6.6.1
-      - name: Install dependencies
-        run: npm ci
       - name: Clean reports folder
         run: rm -rf reports
       - name: Recreate reports folder
         run: mkdir -p reports/mochawesome
       - name: Run Pet Tests
-        run: npx cypress run --spec "cypress/e2e/pets/**/*.cy.js"
+        uses: cypress-io/github-action@v6.6.1
+        with:
+          spec: cypress/e2e/pets/**/*.cy.js
       - name: Upload Pets Report
         uses: actions/upload-artifact@v4
         with:
@@ -203,6 +209,21 @@ jobs:
 Test payloads such as new pet objects, order data, and user registration bodies live in `cypress/fixtures/` as JSON files. This keeps test specs focused on assertions and makes it easy to update test data without touching test logic.
 
 Environment specific values such as the base API URL are managed through a `.env` file, allowing the same suite to target different environments without code changes.
+
+## Known issues
+
+**Status-only tests.** These tests assert the status code only. They pass whenever the endpoint answers 200, so they would not catch a wrong response body.
+
+| Spec                    | Test                  | Missing check                                          |
+| ----------------------- | --------------------- | ------------------------------------------------------ |
+| `pets/post-pet.cy.js`   | PET-002 upload image  | Response `message` should confirm the uploaded file    |
+| `pets/get-pet.cy.js`    | PET-003 find by tags  | Every returned pet should carry the requested tag      |
+| `store/get-store.cy.js` | STORE-001 inventory   | Body should be an object of status counts              |
+| `users/put-user.cy.js`  | USER-001 update user  | A GET after the update should return the new fields    |
+| `users/get-user.cy.js`  | USER-002 login        | Response `message` should contain the session          |
+| `users/get-user.cy.js`  | USER-003 logout       | Response `message` should confirm the logout           |
+
+**Shared public server.** The Petstore demo server is shared by everyone, so other users can change or delete the same records. Tests that delete data create their own record first. A failure with no code change is worth one rerun before debugging.
 
 ## Related project
 
