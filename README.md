@@ -1,5 +1,7 @@
 # 🐾 🐶 Petstore API Cypress Automation
 
+[![CI](https://github.com/Nara-Bayaraa/Petstore-Api-Automation-Cypress/actions/workflows/parallel-test-build.yml/badge.svg)](https://github.com/Nara-Bayaraa/Petstore-Api-Automation-Cypress/actions/workflows/parallel-test-build.yml)
+
 REST API test automation for the [Swagger Petstore API](https://petstore.swagger.io/), built with Cypress and JavaScript. Covers full CRUD operations across pets, store orders, and user endpoints with parallel execution and automated CI runs.
 
 Live API under test: https://petstore.swagger.io/v2
