@@ -8,7 +8,7 @@ Live API under test: https://petstore.swagger.io/v2
 
 ## Why this project
 
-I built this project to demonstrate clean, focused REST API automation using Cypress as the API client. While Cypress is best known for UI testing, it is a powerful API testing tool when used well. This suite shows how to structure modular API tests by feature domain, manage test data through fixtures, run tests in parallel for speed, and wire everything into a daily GitHub Actions pipeline that mirrors how production QA teams operate.
+I built this project to demonstrate clean, focused REST API automation using Cypress as the API client. While Cypress is best known for UI testing, it is a powerful API testing tool when used well. This suite shows how to structure modular API tests by feature domain, manage test data through fixtures, run tests in parallel for speed, and wire everything into a GitHub Actions pipeline that mirrors how production QA teams operate.
 
 ## Tech stack
 
@@ -34,7 +34,6 @@ I built this project to demonstrate clean, focused REST API automation using Cyp
 - Environment variable support for multiple environments
 - Parallel test execution for fast CI feedback
 - Multi job CI workflow with artifact uploads
-- Scheduled daily runs with cron expressions
 - HTML report generation and merging
 
 ## Test coverage
@@ -165,16 +164,11 @@ npm run lint
 npm run format
 ```
 
-## Automated CI schedule
+## CI triggers
 
-The test suite runs automatically every morning via a scheduled GitHub Actions workflow, catching API regressions without manual intervention. Reports are uploaded as workflow artifacts and accessible from the Actions logs.
+The workflow runs on every push and pull request to `main`, and can be started by hand from the Actions tab (`workflow_dispatch`). Reports are uploaded as workflow artifacts and accessible from the Actions logs.
 
-```yaml
-schedule:
-  - cron: "0 13 * * *" # 7:00 AM Chicago (CST)
-```
-
-GitHub cron is always UTC and does not follow daylight saving, so this fires at 7:00 AM Chicago in winter and 8:00 AM between March and November.
+There is no daily scheduled run. The suite tests the public Swagger Petstore demo server, which is shared by everyone and often unstable, so scheduled runs failed for reasons outside this code. To bring the schedule back, add a `schedule` trigger with a cron expression to `.github/workflows/parallel-test-build.yml`.
 
 ## Continuous integration
 
