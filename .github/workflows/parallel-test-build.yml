@@ -1,8 +1,8 @@
 name: Petstore Parallel API Test Build
 
+# No schedule trigger. The public Petstore demo server is shared and unstable,
+# so daily runs failed for reasons outside this code.
 on:
-  schedule:
-    - cron: "0 13 * * *" # 7:00 AM Chicago time (CST); 8:00 AM during daylight saving, as GitHub cron is always UTC
   workflow_dispatch:
   pull_request:
     types: [opened, reopened, edited, synchronize]
