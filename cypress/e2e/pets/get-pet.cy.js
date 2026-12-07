@@ -1,19 +1,34 @@
+/**
+ * Pet API - get pet by ID, by status, and by tags.
+ * Endpoints: GET /pet/{id}, /pet/findByStatus, /pet/findByTags on the public Petstore server.
+ * Test data: "createPet" block in cypress/fixtures/pet.json.
+ * Quirk: the server is shared, so a fixed pet ID can be deleted by someone else between runs.
+ */
 describe("Pet API - Get Pet", () => {
+  /**
+   * Reads the fixture status before each test so PET-002 searches for the status the fixture uses.
+   */
   beforeEach(function () {
     cy.fixture("pet.json").then((data) => {
-      this.petId = data.createPet.id;
       this.petStatus = data.createPet.status;
+      // this.petStatus holds the status value from the fixture
     });
   });
 
-  it("[PET-001] should retrieve a pet by ID", function () {
-    cy.api({
-      method: "GET",
-      url: `/pet/${this.petId}`,
-    }).then((response) => {
-      cy.log(JSON.stringify(response.body));
-      expect(response.status).to.eq(200);
-      expect(response.body).to.have.property("id", this.petId);
+  /**
+   * Creates its own pet first. The old fixed ID 1001 was deleted on the shared server and CI got 404.
+   */
+  it("[PET-001] should retrieve a pet by ID", () => {
+    cy.createResource("pet.json", "createPet", "/pet").then((petId) => {
+      // petId holds the unique ID of the pet this test just created
+      cy.api({
+        method: "GET",
+        url: `/pet/${petId}`,
+      }).then((response) => {
+        // response holds the GET /pet/{id} response
+        expect(response.status).to.eq(200);
+        expect(response.body).to.have.property("id", petId);
+      });
     });
   });
 
